@@ -5,7 +5,7 @@
   "main": "app.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "app": "opn http://localhost:5555 && nodemon app/app",
+    "app": "open-cli http://localhost:5555 && node --watch app/app",
     "start": "npm run app",
     "stop": "killall node",
     "refresh:node_modules": "rm -fr node_modules && npm i && npm audit && npm audit fix",
@@ -15,16 +15,11 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "body-parser": "^1.19.0",
-    "colors": "^1.4.0",
-    "ejs": "^2.7.4",
-    "express": "^4.17.1",
-    "express-compile-sass": "^4.0.0",
-    "node-sass": "^4.14.1",
-    "nodemon": "^1.19.4",
-    "opn-cli": "^4.1.0",
-    "path": "^0.12.7",
-    "recursive-readdir": "^2.2.2",
-    "wait-on": "^3.3.0"
+    "colors": "1.4.0",
+    "ejs": "^3.1.10",
+    "express": "^4.22.3",
+    "open-cli": "^9.0.0",
+    "recursive-readdir": "^2.2.3",
+    "sass": "^1.108.2"
   }
 }

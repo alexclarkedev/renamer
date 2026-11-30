@@ -1,9 +1,8 @@
 const express = require('express');
 const path = require('path');
 const colors = require('colors');
-const compileSass = require('express-compile-sass');
+const sass = require('sass');
 const root = process.cwd();
-const bodyParser = require('body-parser');
 const config = require('../config/default.json');
 const pjson = require('../package.json');
 
@@ -11,14 +10,17 @@ const PORT = process.env.PORT || config.port.local || 5555;
 const Renamer = require('./static/js/server/renamer');
 
 express()
-  .use(compileSass({
-    root: root,
-    sourceMap: true, // Includes Base64 encoded source maps in output css
-    sourceComments: true, // Includes source comments in output css
-    watchFiles: true, // Watches sass files and updates mtime on main files for each change
-    logToConsole: false // If true, will log to console.error on errors
-  }))
-  .use(bodyParser.json())
+  .use((req, res, next) => {
+    if (!req.path.endsWith('.scss')) return next();
+    const file = path.join(root, req.path);
+    if (!file.startsWith(root + path.sep)) return res.sendStatus(403);
+    try {
+      res.type('text/css').send(sass.compile(file, { loadPaths: [root] }).css);
+    } catch (err) {
+      next(err);
+    }
+  })
+  .use(express.json())
   .use(express.static(root))
   .use(express.static(path.join(__dirname, 'static')))
   .set('views', path.join(__dirname, 'views'))
